@@ -22,7 +22,7 @@ export async function getHotelById(id: number) {
 
     if (!hotel) {
         logger.error(`hotel not found ${id}`);
-        throw new NotFoundError(`hotel with ${id} not found`);
+        throw new NotFoundError(`hotel with id ${id} not found`);
     }
 
     logger.info(`hotel found ${hotel.id}`);
