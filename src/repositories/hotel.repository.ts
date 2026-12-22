@@ -28,3 +28,46 @@ export async function getHotelById(id: number) {
     logger.info(`hotel found ${hotel.id}`);
     return hotel;
 }
+
+export async function getAllHotels() {
+    const hotels = await Hotel.findAll({
+        where: {
+            deletedAt: null
+        }
+    });
+
+    if (!hotels) {
+        logger.error("No hotels found");
+        throw new NotFoundError("No hotels found");
+    }
+
+    logger.info(`hotels found ${hotels.length}`);
+    return hotels
+}
+
+export async function softDeleteHotel(id: number) {
+    const hotel = await Hotel.findByPk(id);
+
+    if (!hotel) {
+        logger.error(`hotel not found ${id}`);
+        throw new NotFoundError(`hotel with id ${id} not found`);
+    }
+
+    hotel.deletedAt = new Date();
+    await hotel.save(); // save changes to the database;
+
+    return true;
+}
+
+// export async function updateHotel(id: number){
+//     const hotel = await Hotel.update(id);
+
+//     if(!hotel){
+//         logger.error(`hotel not found ${id}`);
+//         throw new NotFoundError(`hotel with ${id} not found`);
+//     }
+
+//     logger.info(`hotel updated ${hotel.id}`);
+//     return hotel;
+// }
+

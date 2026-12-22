@@ -1,4 +1,4 @@
-import { createHotel, getHotelById } from "../repositories/hotel.repository";
+import { createHotel, getAllHotels, getHotelById, softDeleteHotel } from "../repositories/hotel.repository";
 import { createHotelDTo } from "../dtos/hotel.dto";
 
 export async function createHotelService(hotelData: createHotelDTo) {
@@ -8,5 +8,15 @@ export async function createHotelService(hotelData: createHotelDTo) {
 
 export async function getHotelByIdService(id: number) {
     const hotel = await getHotelById(id);
+    return hotel;
+}
+
+export async function getAllHotelsService() {
+    const hotel = await getAllHotels()
+    return hotel;
+}
+
+export async function deleteHotelService(id: number) {
+    const hotel = await softDeleteHotel(id)
     return hotel;
 }
